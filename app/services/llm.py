@@ -23,7 +23,13 @@ def generate_answer(query):
     context = "\n".join(docs)
 
     prompt = f"""
-    Use the following context to answer the question.
+    You are an AI Learning Assistant.
+
+    Rules:
+    1. If the question is general (like "hi", "what is AI"), answer normally.
+    2. If context is available, use it.
+    3. If user provides text, analyze it.
+    4. If context is empty, DO NOT say "no context provided" — just answer normally.
 
     Context:
     {context}
